@@ -1,7 +1,7 @@
 // ==========================================
 // ЧАСТЬ 1: НАСТРОЙКИ ПОЧТЫ, ПАРОЛЯ И ЗВЁЗД
 // ==========================================
-const FORMSPREE_URL = "https://formspree.io/f/maejbjoa"; // Вставьте вашу ссылку с formspree.io
+const FORMSPREE_URL = "https://formspree.io/f/mbgykyyk"; // Вставьте вашу ссылку с formspree.io
 const CORRECT_DATE = "19.10.2026";
 
 const CONSTELLATION_POINTS = [
