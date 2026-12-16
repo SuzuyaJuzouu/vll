@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Для Виолетты ✨</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="skyCanvas"></canvas>
+
+    <!-- Сцена 1: Конверт -->
+    <div class="envelope-stage" id="envelopeStage">
+        <div class="envelope-wrapper" id="envelopeWrapper">
+            <div class="envelope">
+                <div class="flap"></div>
+                <div class="pocket"></div>
+                
+                <div class="lock-panel" id="lockPanel">
+                    <div class="wax-seal">✦</div>
+                    <p class="subtitle">НЕБО ДЛЯ ОДНОГО ЧЕЛОВЕКА</p>
+                    <h2>Для Виолетты</h2>
+                    <p class="hint">Введи дату первого сообщения в чате</p>
+                    <input type="tel" id="passwordInput" class="date-input" placeholder="ДД.ММ.ГГГГ" maxlength="10" autocomplete="off">
+                    <button class="open-btn" id="openBtn">Открыть небо ✨</button>
+                    <div class="error-msg" id="errorMsg">Кажется, цифра не та... Попробуй ещё раз</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Сцена 2: Звёздное небо и послание -->
+    <div class="constellation-stage" id="constellationStage">
+        <div class="top-hint" id="topHint">Зажги все звёзды на небе ✨</div>
+        
+        <div class="stars-hit-layer" id="starsHitLayer"></div>
+
+        <!-- Нижний блок: форма желания + текст звезды + главная открытка -->
+        <div class="bottom-panel">
+            <!-- Скрытая форма загадывания желания (появляется в финале) -->
+            <div class="wish-form-box" id="wishFormBox">
+                <input type="text" id="wishInput" class="wish-input" placeholder="Напиши своё желание для звёзд..." maxlength="250" autocomplete="off">
+                <button class="wish-btn" id="wishBtn">Отправить ✨</button>
+            </div>
+
+            <div class="star-message-box" id="starMessageBox">
+                <span id="starMessageText">Нажми на любую звезду...</span>
+            </div>
+
+            <div class="message-card">
+                <div class="card-border">
+                    <span class="ornament">✦ ☾ ✦</span>
+                    <h1>✨</h1>
+                    <p>
+                        Говорят, у каждого человека есть своя звезда, но рядом с тобой кажется, что светится целое небо. 
+                        Спасибо за твою лёгкость и те моменты, после которых хочется улыбаться без причины.
+                    </p>
+                    <div class="signature"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

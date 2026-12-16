@@ -1,0 +1,434 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    height: 100dvh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at 50% 30%, #231942 0%, #11152c 55%, #060812 100%);
+    font-family: 'Montserrat', sans-serif;
+    overflow: hidden;
+    position: relative;
+    color: #f8f9fa;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* Обязательно для Safari на iPhone, иначе курсор в поле не ставится */
+input, textarea {
+    -webkit-user-select: text !important;
+    user-select: text !important;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+
+#skyCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* --- КОНВЕРТ (АДАПТИРОВАН ПОД ТЕЛЕФОН) --- */
+.envelope-stage {
+    position: relative;
+    z-index: 15;
+    perspective: 1200px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 0 16px;
+}
+
+.envelope-wrapper {
+    width: 100%;
+    max-width: 360px;
+    transition: all 1.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.envelope-wrapper.opened {
+    transform: translateY(180px) scale(0.6) rotateX(25deg);
+    opacity: 0;
+    filter: blur(8px);
+    pointer-events: none;
+}
+
+.envelope {
+    position: relative;
+    width: 100%;
+    height: 245px;
+    background: linear-gradient(145deg, #231942, #11152c);
+    border-radius: 16px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 30px rgba(216, 180, 254, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid rgba(244, 213, 141, 0.45);
+}
+
+.flap {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #2e2157 0%, #191333 100%);
+    clip-path: polygon(0 0, 50% 60%, 100% 0);
+    transform-origin: top;
+    transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 4;
+    border-radius: 16px 16px 0 0;
+    border-top: 2px solid rgba(244, 213, 141, 0.6);
+}
+
+.envelope-wrapper.opening .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.pocket {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #1e163b, #0d0f21);
+    clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+    z-index: 3;
+    border-radius: 16px;
+}
+
+.lock-panel {
+    position: relative;
+    z-index: 5;
+    background: rgba(13, 15, 33, 0.92);
+    backdrop-filter: blur(12px);
+    padding: 22px 20px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(244, 213, 141, 0.45);
+    transition: all 0.5s ease;
+    width: 88%;
+}
+
+.envelope-wrapper.opening .lock-panel {
+    opacity: 0;
+    transform: scale(0.85) translateY(-15px);
+    pointer-events: none;
+}
+
+.wax-seal {
+    width: 48px;
+    height: 48px;
+    background: radial-gradient(circle at 30% 30%, #f4d58d, #b8860b 75%, #705004);
+    border-radius: 50%;
+    margin: -46px auto 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+    color: #0b0f19;
+    box-shadow: 0 6px 20px rgba(244, 213, 141, 0.4);
+    border: 2px solid #fff3b0;
+}
+
+.subtitle {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #f4d58d;
+    margin-bottom: 4px;
+}
+
+.lock-panel h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #f4d58d, #fff3b0, #d4af37);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 6px;
+}
+
+.hint {
+    font-size: 11.5px;
+    color: #cbd5e1;
+    margin-bottom: 14px;
+    font-weight: 300;
+}
+
+.date-input {
+    width: 100%;
+    padding: 11px 12px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(244, 213, 141, 0.45);
+    border-radius: 10px;
+    font-size: 16px;
+    text-align: center;
+    color: #fff3b0;
+    outline: none;
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.open-btn {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #f4d58d 0%, #c59b27 100%);
+    color: #0b0f19;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(244, 213, 141, 0.25);
+}
+
+.open-btn:active {
+    transform: scale(0.97);
+}
+
+.error-msg {
+    color: #fda4af;
+    font-size: 11px;
+    margin-top: 8px;
+    height: 14px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.error-msg.visible {
+    opacity: 1;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+}
+
+.shake {
+    animation: shake 0.4s ease-in-out;
+}
+
+/* --- СЦЕНА С СОЗВЕЗДИЕМ (МОБИЛЬНАЯ КОМПОНОВКА) --- */
+.constellation-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 25;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 14px 18px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1.5s ease;
+}
+
+.constellation-stage.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.top-hint {
+    background: rgba(15, 23, 42, 0.82);
+    border: 1px solid rgba(244, 213, 141, 0.4);
+    padding: 7px 16px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    color: #f4d58d;
+    backdrop-filter: blur(6px);
+    z-index: 12;
+    text-align: center;
+}
+
+/* Слой с кликабельными кнопками звёзд (выше всех панелей!) */
+.stars-hit-layer {
+    display: none;
+}
+.star-hit-btn {
+    position: absolute;
+    width: 64px;
+    height: 64px;
+    transform: translate(-50%, -50%);
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 21;
+    pointer-events: auto;
+    touch-action: manipulation;
+}
+
+
+.bottom-panel {
+    width: 100%;
+    max-width: 460px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 12;
+    pointer-events: none; /* Пропускает нажатия сквозь пустые места к звёздам */
+}
+
+/* Всплывающее сообщение выбранной звезды (не перекрывает небо!) */
+.star-message-box {
+    background: rgba(23, 18, 48, 0.92);
+    border: 1px solid rgba(216, 180, 254, 0.55);
+    color: #fff8e7;
+    padding: 11px 16px;
+    border-radius: 14px;
+    font-size: 13px;
+    line-height: 1.45;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7), 0 0 18px rgba(168, 85, 247, 0.25);
+    backdrop-filter: blur(10px);
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+    pointer-events: none; /* Не блокирует нажатия на звёзды над ним */
+}
+
+.star-message-box.pop {
+    transform: scale(1.03);
+    border-color: #f4d58d;
+}
+
+/* Главная открытка */
+.message-card {
+    background: rgba(13, 15, 33, 0.88);
+    backdrop-filter: blur(14px);
+    padding: 5px;
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.85);
+    border: 1px solid rgba(244, 213, 141, 0.4);
+    width: 100%;
+}
+
+.card-border {
+    border: 1px solid rgba(244, 213, 141, 0.22);
+    border-radius: 13px;
+    padding: 14px 16px;
+    text-align: center;
+}
+
+.ornament {
+    color: #f4d58d;
+    font-size: 12px;
+    letter-spacing: 5px;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.message-card h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #f4d58d, #fff3b0, #d4af37);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 6px;
+}
+
+.message-card p {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #e2e8f0;
+    font-weight: 300;
+}
+
+.signature {
+    margin-top: 8px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: #f4d58d;
+}
+/* --- ПОЛЕ ДЛЯ ЗАГАДЫВАНИЯ ЖЕЛАНИЯ (ДЛЯ SAFARI) --- */
+.wish-form-box {
+    position: relative;
+    z-index: 50;
+    display: none; /* Вместо max-height: 0, который блокирует фокус в iOS Safari */
+    gap: 8px;
+    background: rgba(17, 21, 44, 0.96);
+    border: 1px solid rgba(244, 213, 141, 0.65);
+    border-radius: 16px;
+    padding: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85), 0 0 22px rgba(244, 213, 141, 0.25);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.wish-form-box.visible {
+    display: flex;
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto !important;
+}
+
+.wish-input {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(244, 213, 141, 0.45);
+    border-radius: 10px;
+    padding: 10px 12px;
+    color: #fff8e7;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px; /* Ровно 16px, чтобы iPhone Safari не зумил страницу при клике */
+    outline: none;
+    pointer-events: auto !important;
+    position: relative;
+    z-index: 51;
+}
+
+.wish-input::placeholder {
+    color: rgba(226, 232, 240, 0.55);
+}
+
+.wish-input:focus {
+    border-color: #f4d58d;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.wish-btn {
+    background: linear-gradient(135deg, #f4d58d 0%, #c59b27 100%);
+    color: #0b0f19;
+    border: none;
+    border-radius: 10px;
+    padding: 0 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    pointer-events: auto !important;
+    touch-action: manipulation;
+    position: relative;
+    z-index: 51;
+}
+
+.wish-btn:active {
+    transform: scale(0.95);
+}
+
+.wish-btn:disabled {
+    opacity: 0.6;
+}
+.envelope-stage {
+    pointer-events: none;
+}
+.envelope-stage .lock-panel {
+    pointer-events: auto;
+}
